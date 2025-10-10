@@ -1,0 +1,122 @@
+@layout.app({ title: 'Admin Dashboard' })
+  @slot('main')
+  <section class="page-hero" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <p>Kelola menu dan wishlist pelanggan</p>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <div class="container">
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="products">📦 Kelola Menu</button>
+        <button class="tab-btn" data-tab="add">➕ Tambah Menu</button>
+        <button class="tab-btn" data-tab="wishlists">❤️ Lihat Wishlist</button>
+      </div>
+
+      <!-- Products Tab -->
+      <div id="products-tab" class="tab-content active">
+        <div class="admin-header">
+          <h2>Daftar Menu</h2>
+          <button id="exportProducts" class="btn btn-outline">📥 Export Data</button>
+        </div>
+        <div class="products-table">
+          <table id="productsTable">
+            <thead>
+              <tr>
+                <th>Icon</th>
+                <th>Nama Menu</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Badge</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <!-- Products will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add Product Tab -->
+      <div id="add-tab" class="tab-content">
+        <div class="form-container">
+          <div class="form-header">
+            <h2>Tambah Menu Baru</h2>
+            <p>Lengkapi form di bawah untuk menambahkan menu</p>
+          </div>
+
+          <form id="addProductForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="productName">Nama Menu *</label>
+                <input type="text" id="productNameInput" required />
+              </div>
+              <div class="form-group">
+                <label for="productIcon">Icon (Emoji) *</label>
+                <input type="text" id="productIconInput" placeholder="🍚" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="productPrice">Harga (Rp) *</label>
+                <input type="number" id="productPriceInput" min="0" required />
+              </div>
+              <div class="form-group">
+                <label for="productCategory">Kategori *</label>
+                <select id="productCategoryInput" required>
+                  <option value="">Pilih kategori</option>
+                  <option value="ricebowl">Ricebowl Populer</option>
+                  <option value="paket">Paket Hemat</option>
+                  <option value="minuman">Minuman</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="productBadge">Badge</label>
+              <select id="productBadgeInput">
+                <option value="">Tanpa Badge</option>
+                <option value="popular">Favorit</option>
+                <option value="healthy">Hemat</option>
+                <option value="spicy">Enak</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productDescription">Deskripsi *</label>
+              <textarea id="productDescriptionInput" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="productIngredients">Ingredients (pisahkan dengan koma)</label>
+              <textarea id="productIngredientsInput" rows="3" placeholder="Nasi putih, Ayam katsu, Salad, Saus katsu"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Tambah Menu</button>
+          </form>
+
+          <div id="addSuccess" class="alert alert-success" style="display: none;">
+            ✅ Menu berhasil ditambahkan!
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishlists Tab -->
+      <div id="wishlists-tab" class="tab-content">
+        <div class="admin-header">
+          <h2>Wishlist Pelanggan</h2>
+          <p>Total wishlist dari semua pengguna</p>
+        </div>
+        <div id="wishlistsData" class="wishlists-data">
+          <!-- Wishlists will be displayed here -->
+        </div>
+      </div>
+    </div>
+  </section>
+  @endslot
+@end

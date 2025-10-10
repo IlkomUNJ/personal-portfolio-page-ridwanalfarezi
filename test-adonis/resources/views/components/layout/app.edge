@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title || 'Warung Nasi Bahagia' }} - Warung Nasi Bahagia</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    @if($slots.meta)
+      {{{ await $slots.meta() }}}
+    @endif
+    @vite(['resources/css/main.css'])
+  </head>
+  <body>
+    @include('partials/header')
+
+    {{{ await $slots.main() }}}
+
+    @include('partials/footer')
+    
+    @vite(['resources/js/store.js', 'resources/js/app.js'])
+    <script src="/resources/js/pages.js"></script>
+  </body>
+</html>

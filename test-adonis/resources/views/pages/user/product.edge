@@ -1,0 +1,51 @@
+@layout.app({ title: 'Detail Menu' })
+  @slot('main')
+  <section class="product-detail">
+    <div class="container">
+      <div class="product-content">
+        <div class="product-image">
+          <div id="productIcon" class="product-icon-large">🍚</div>
+        </div>
+
+        <div class="product-info">
+          <div class="product-badge" id="productBadge"></div>
+          <h1 id="productName">Loading...</h1>
+          <p class="product-price" id="productPrice">Rp 0</p>
+          
+          <div class="product-description">
+            <h3>Deskripsi</h3>
+            <p id="productDescription"></p>
+          </div>
+
+          <div class="product-details">
+            <h3>Detail Menu</h3>
+            <ul id="productIngredients"></ul>
+          </div>
+
+          <div class="product-category">
+            <strong>Kategori:</strong> <span id="productCategory"></span>
+          </div>
+
+          <div class="product-actions">
+            <button id="addToWishlistBtn" class="btn btn-primary btn-large">
+              ❤️ Tambah ke Wishlist
+            </button>
+            <a href="/search" class="btn btn-secondary">Kembali ke Menu</a>
+          </div>
+
+          <div id="wishlistSuccess" class="alert alert-success" style="display: none;">
+            ✅ Berhasil ditambahkan ke wishlist!
+          </div>
+        </div>
+      </div>
+
+      <div class="related-products">
+        <h2 class="section-title">Menu Lainnya</h2>
+        <div id="relatedProducts" class="menu-grid">
+          <!-- Related products will be inserted here -->
+        </div>
+      </div>
+    </div>
+  </section>
+  @endslot
+@end

@@ -1,0 +1,63 @@
+@layout.app({ title: 'Cari Menu' })
+  @slot('main')
+  <section class="page-hero">
+    <div class="container">
+      <h1>Cari Menu Favorit Anda</h1>
+      <p>Temukan menu ricebowl yang sempurna untuk Anda</p>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="container">
+      <div class="search-container">
+        <div class="search-bar">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Cari menu (contoh: Nasi Katsu, Telur, Ayam...)" 
+            class="search-input"
+          />
+          <button id="searchBtn" class="btn btn-primary">🔍 Cari</button>
+        </div>
+
+        <div class="filters">
+          <h3>Filter Menu</h3>
+          <div class="filter-group">
+            <label>Kategori:</label>
+            <select id="categoryFilter" class="filter-select">
+              <option value="">Semua Kategori</option>
+              <option value="ricebowl">Ricebowl Populer</option>
+              <option value="paket">Paket Hemat</option>
+              <option value="minuman">Minuman</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Harga:</label>
+            <select id="priceFilter" class="filter-select">
+              <option value="">Semua Harga</option>
+              <option value="0-20000">Di bawah Rp 20.000</option>
+              <option value="20000-30000">Rp 20.000 - Rp 30.000</option>
+              <option value="30000-50000">Di atas Rp 30.000</option>
+            </select>
+          </div>
+
+          <button id="resetFilters" class="btn btn-outline">Reset Filter</button>
+        </div>
+      </div>
+
+      <div class="search-results">
+        <h2 class="results-title">Hasil Pencarian <span id="resultCount"></span></h2>
+        <div id="resultsGrid" class="menu-grid">
+          <!-- Results will be inserted here by JavaScript -->
+        </div>
+        <div id="noResults" class="no-results" style="display: none;">
+          <div class="no-results-icon">😕</div>
+          <h3>Tidak ada hasil ditemukan</h3>
+          <p>Coba kata kunci lain atau ubah filter Anda</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  @endslot
+@end

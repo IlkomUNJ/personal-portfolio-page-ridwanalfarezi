@@ -1,0 +1,23 @@
+<header class="header">
+  <nav class="nav">
+    <div class="logo">
+      <h1 class="logo-text">🍚 Warung Nasi Bahagia</h1>
+      <p class="motto">Rasa Nusantara di Setiap Mangkok</p>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="/" class="nav-link {{ request.url() === '/' ? 'active' : '' }}">Beranda</a></li>
+      <li><a href="/menu" class="nav-link {{ request.url() === '/menu' ? 'active' : '' }}">Menu</a></li>
+      <li><a href="/search" class="nav-link {{ request.url() === '/search' ? 'active' : '' }}">Cari</a></li>
+      <li><a href="/about" class="nav-link {{ request.url() === '/about' ? 'active' : '' }}">Tentang</a></li>
+      <li><a href="/contact" class="nav-link {{ request.url() === '/contact' ? 'active' : '' }}">Kontak</a></li>
+      <li><a href="/wishlist" class="nav-link wishlist-link {{ request.url() === '/wishlist' ? 'active' : '' }}">
+        ❤️ Wishlist <span id="wishlistCount" class="wishlist-badge">0</span>
+      </a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
